@@ -1,0 +1,49 @@
+SITE DA TUANE - VERSAO FINAL (pronta para ir para o GitHub dela)
+
+Arquivos
+  index.html   site publico (catalogo, carrinho, anel 3D)
+  admin.html   Area do administrador (senha inicial: tuane2026, ela troca la dentro)
+  catalogo.js  dados do catalogo (precos, horarios, numero do WhatsApp, esgotado)
+  img/         fotos (WebP) e logo
+  robots.txt   mantem a area do administrador fora do Google
+
+ANTES DE PUBLICAR, PREENCHER (catalogo.js ou pelo admin)
+  [ ] numero do WhatsApp da loja (loja.numero) - sem ele o pedido vai "copiado"
+  [ ] horarios de cada dia (loja.horarios)
+  [ ] precos das pecas (peca sem preco mostra "Consulte o valor")
+  [ ] conferir nomes e tamanhos das pecas
+  [ ] conferir que ela aprovou as fotos usadas
+
+COMO COLOCAR NO GITHUB DELA (passo a passo simples)
+  1. Ela cria uma conta gratis em github.com (com o e-mail dela). Anotar o nome de usuario.
+  2. Ela cria um repositorio PUBLICO novo, ex.: loja-tuane (sem README).
+     (Publico e necessario para o GitHub Pages gratis.)
+  3. Daniel sobe esta pasta no repositorio (pelo site do GitHub: "Add file > Upload files",
+     ou pelo git: git remote add origin https://github.com/USUARIO/loja-tuane.git
+     e git push -u origin main). Se for pela conta dela, ela precisa estar logada
+     ou te adicionar em Settings > Collaborators.
+  4. No repositorio: Settings > Pages > Source: "Deploy from a branch" > branch main, pasta / (root) > Save.
+  5. Em 1 a 2 minutos o site abre em https://USUARIO.github.io/loja-tuane/
+
+DOMINIO .com.br (opcional, quem paga e ela, direto para o Registro.br, ~R$ 40/ano)
+  1. Ela entra em registro.br, faz o cadastro (CPF ou CNPJ dela) e registra o nome (ex.: lojatuane.com.br).
+     Confirmar antes se o nome esta livre.
+  2. No Registro.br, abrir o dominio > DNS > "Modo avancado" e criar:
+       Tipo A      nome: (vazio / @)   valor: 185.199.108.153
+       Tipo A      nome: (vazio / @)   valor: 185.199.109.153
+       Tipo A      nome: (vazio / @)   valor: 185.199.110.153
+       Tipo A      nome: (vazio / @)   valor: 185.199.111.153
+       Tipo CNAME  nome: www           valor: USUARIO.github.io.
+  3. No GitHub: Settings > Pages > Custom domain: lojatuane.com.br > Save.
+     Depois de aparecer o check verde, marcar "Enforce HTTPS".
+     (O GitHub cria sozinho um arquivo CNAME no repositorio.)
+  4. A internet pode levar de alguns minutos ate 24 h para reconhecer o endereco novo.
+  5. Depois do dominio pronto: acrescentar no index.html og:url, og:image e canonical
+     (comentario no inicio do arquivo) e criar um sitemap.xml.
+
+IMPORTANTE (explicar para ela)
+  - O dominio e pago por ela ao Registro.br. Nao e cobranca do Daniel.
+  - A senha do admin e so uma barreira simples. Quando o site estiver definitivo,
+    as mudancas feitas no admin ainda ficam so no aparelho de quem editou:
+    para valer para todos, "Publicar mudancas" baixa um catalogo.js novo e ele e
+    substituido no repositorio (ou, no futuro, planilha/Apps Script para atualizar ao vivo).
