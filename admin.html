@@ -61,9 +61,8 @@ label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:upperca
 
 <!-- ENTRAR -->
 <div class="tela on" id="telaLogin"><div class="cartao">
-  <h1>Área do administrador</h1><p class="sub">Entre para organizar o catálogo.</p>
+  <h1>Área do administrador</h1><p class="sub">Digite a senha para organizar o catálogo.</p>
   <form id="fLogin">
-    <div class="campo"><label for="lgUsuario">Entrar como</label><select id="lgUsuario"><option value="loja">Loja</option><option value="suporte">Suporte (Brazuka Web)</option></select></div>
     <div class="campo senha"><input type="password" id="lgSenha" placeholder="Senha" autocomplete="current-password" aria-label="Senha"><button type="button" class="olho" data-alvo="lgSenha" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" style="display:none"/></svg></button></div>
     <div class="erro" id="erroLogin" role="alert"></div>
     <button class="btn" style="width:100%" id="btLogin">Entrar</button>
@@ -74,15 +73,14 @@ label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:upperca
 
 <!-- PRIMEIRO ACESSO / NOVA SENHA -->
 <div class="tela" id="telaPrimeiro"><div class="cartao">
-  <h1>Criar senha</h1><p class="sub">Digite o código que recebeu e escolha uma senha só sua.</p>
+  <h1>Criar senha</h1><p class="sub">Digite o código de acesso e escolha a senha do painel.</p>
   <form id="fPrimeiro">
-    <div class="campo"><label for="pmUsuario">Quem é</label><select id="pmUsuario"><option value="loja">Loja</option><option value="suporte">Suporte (Brazuka Web)</option></select></div>
     <div class="campo"><label for="pmCodigo">Código</label><input id="pmCodigo" autocomplete="off" autocapitalize="characters" placeholder="Ex.: K7M2PQX9" aria-label="Código"></div>
     <div class="campo senha"><label for="pmSenha">Nova senha (10 ou mais, com letras e números)</label><input type="password" id="pmSenha" autocomplete="new-password"><button type="button" class="olho" data-alvo="pmSenha" aria-label="Mostrar senha" style="top:62%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M3 3l18 18" style="display:none"/></svg></button></div>
     <div class="erro" id="erroPrimeiro" role="alert"></div>
     <button class="btn" style="width:100%" id="btPrimeiro">Criar senha</button>
   </form>
-  <button class="link" id="mandarCodigo" type="button">Esqueci: enviar um código novo para o e-mail da loja</button><br>
+  <button class="link" id="mandarCodigo" type="button">Esqueci a senha: enviar um código novo para o e-mail da loja</button><br>
   <button class="link" id="voltarLogin" type="button">← Voltar</button>
 </div></div>
 
@@ -90,7 +88,7 @@ label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:upperca
 <div id="painel">
   <div class="topo"><div class="wrap">
     <h1>Catálogo Tuane</h1>
-    <div class="bt"><span id="estado"></span><span id="quem" style="font-size:.8rem;color:var(--ink2)"></span>
+    <div class="bt"><span id="estado"></span>
       <a class="btn v s" href="index.html" target="_blank">Ver site</a><button class="btn v s" id="sair">Sair</button></div>
   </div></div>
   <div class="wrap">
@@ -113,14 +111,10 @@ label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:upperca
     </div></div>
 
     <div class="sec"><h2>Minha conta</h2><div class="cartao">
-      <div id="blocoSuporte" style="display:none">
-        <div class="interruptor"><div><b style="font-weight:500">Permitir acesso do suporte (Brazuka Web)</b><br><small style="color:var(--ink2)">Ligado, o Daniel consegue entrar para ajudar. Desligado, o acesso dele fica bloqueado.</small></div>
-          <label style="display:flex;gap:8px;align-items:center;margin:0;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--ink)"><input type="checkbox" id="swSuporte" style="width:auto"> <span id="swTxt">Desligado</span></label></div>
-      </div>
       <label>Trocar minha senha</label>
       <div class="grid2"><div class="campo"><input type="password" id="sAtual" placeholder="Senha atual" autocomplete="current-password" aria-label="Senha atual"></div><div class="campo"><input type="password" id="sNova" placeholder="Senha nova (10+, letras e números)" autocomplete="new-password" aria-label="Senha nova"></div></div>
       <button class="btn s" id="trocaSenha" type="button">Trocar senha</button>
-      <div id="blocoAcessos" style="display:none;margin-top:24px"><label>Últimos acessos</label><div id="acessos"></div></div>
+      <div id="blocoAcessos" style="margin-top:24px"><label>Últimos acessos</label><div id="acessos"></div></div>
     </div></div>
   </div>
 </div>
@@ -145,7 +139,7 @@ label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:upperca
   var API=(window.CATALOGO||{}).api||'', $=function(i){return document.getElementById(i)};
   var TK=null, EU=null, D=null, foto=null, fotoNova=null, editId=null, tempo=null;
   try{TK=sessionStorage.getItem('tuane_tk');EU=sessionStorage.getItem('tuane_eu')}catch(e){}
-  var MSG={login:'Usuário ou senha incorretos.',bloqueado:'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',sessao:'Sua sessão terminou. Entre de novo.',suporte_desligado:'O acesso do suporte está desligado pela loja.',codigo:'Código inválido ou vencido.',senha_curta:'A senha precisa ter 10 ou mais caracteres.',senha_fraca:'Use letras e números na senha.',senha_atual:'A senha atual não confere.',ocupado:'O sistema está ocupado. Tente de novo.',foto_invalida:'Essa foto não pôde ser usada.',preco_invalido:'Preço inválido.',muitos_produtos:'Limite de peças atingido.',so_loja:'Só a loja pode fazer isso.'};
+  var MSG={login:'Usuário ou senha incorretos.',bloqueado:'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',sessao:'Sua sessão terminou. Entre de novo.',codigo:'Código inválido ou vencido.',senha_curta:'A senha precisa ter 10 ou mais caracteres.',senha_fraca:'Use letras e números na senha.',senha_atual:'A senha atual não confere.',ocupado:'O sistema está ocupado. Tente de novo.',foto_invalida:'Essa foto não pôde ser usada.',preco_invalido:'Preço inválido.',muitos_produtos:'Limite de peças atingido.'};
   function msg(e){return MSG[e]||'Algo deu errado. Tente de novo.'}
   function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML}
   function aviso(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(aviso.t);aviso.t=setTimeout(function(){e.classList.remove('on')},2800)}
@@ -162,11 +156,11 @@ label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:upperca
 
   /* entrar */
   $('fLogin').onsubmit=function(e){e.preventDefault();$('erroLogin').textContent='';$('btLogin').disabled=true;
-    chamar({acao:'entrar',usuario:$('lgUsuario').value,senha:$('lgSenha').value}).then(function(j){TK=j.token;EU=j.usuario;try{sessionStorage.setItem('tuane_tk',TK);sessionStorage.setItem('tuane_eu',EU)}catch(x){}$('lgSenha').value='';abrir()})
+    chamar({acao:'entrar',senha:$('lgSenha').value}).then(function(j){TK=j.token;EU='loja';try{sessionStorage.setItem('tuane_tk',TK);sessionStorage.setItem('tuane_eu',EU)}catch(x){}$('lgSenha').value='';abrir()})
     .catch(function(er){$('erroLogin').textContent=er.message==='sem_servidor'?'Painel ainda não configurado.':msg(er.message)}).then(function(){$('btLogin').disabled=false})};
   $('irPrimeiro').onclick=function(){$('erroPrimeiro').textContent='';tela('telaPrimeiro')};$('voltarLogin').onclick=function(){tela('telaLogin')};
   $('fPrimeiro').onsubmit=function(e){e.preventDefault();$('erroPrimeiro').textContent='';$('btPrimeiro').disabled=true;
-    chamar({acao:'primeiroAcesso',usuario:$('pmUsuario').value,codigo:$('pmCodigo').value,senha:$('pmSenha').value}).then(function(){$('pmCodigo').value='';$('pmSenha').value='';$('lgUsuario').value=$('pmUsuario').value;tela('telaLogin');$('erroLogin').textContent='';aviso('Senha criada! Agora é só entrar.')})
+    chamar({acao:'primeiroAcesso',codigo:$('pmCodigo').value,senha:$('pmSenha').value}).then(function(){$('pmCodigo').value='';$('pmSenha').value='';tela('telaLogin');$('erroLogin').textContent='';aviso('Senha criada! Agora é só entrar.')})
     .catch(function(er){$('erroPrimeiro').textContent=msg(er.message)}).then(function(){$('btPrimeiro').disabled=false})};
   $('mandarCodigo').onclick=function(){chamar({acao:'esqueci'}).then(function(){aviso('Se o e-mail da loja estiver cadastrado, o código foi enviado.')}).catch(function(){aviso('Não foi possível agora.')})};
   $('sair').onclick=function(){var t=TK;TK=null;try{sessionStorage.clear()}catch(e){}if(t)chamar({acao:'sair',token:t}).catch(function(){});location.reload()};
@@ -175,19 +169,16 @@ label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:upperca
   function abrir(){
     chamar({acao:'carregar',token:TK}).then(function(j){
       D=j.catalogo;D.publicos=D.publicos||[];D.categorias=D.categorias||[];D.loja=D.loja||{};D.loja.horarios=D.loja.horarios||[];EU=j.usuario;
-      $('quem').textContent=EU==='loja'?'Loja':'Suporte';
-      $('blocoSuporte').style.display=EU==='loja'?'block':'none';$('blocoAcessos').style.display=EU==='loja'?'block':'none';
-      $('swSuporte').checked=!!j.suporteAtivo;$('swTxt').textContent=j.suporteAtivo?'Ligado':'Desligado';
-      tela('painel');desenhar();if(EU==='loja')carregarAcessos();
-    }).catch(function(er){if(er.message==='sessao'||er.message==='suporte_desligado'){sessaoCaiu();if(er.message!=='sessao')$('erroLogin').textContent=msg(er.message)}else{tela('telaLogin');$('erroLogin').textContent=er.message==='sem_servidor'?'Painel ainda não configurado.':msg(er.message)}})
+      tela('painel');desenhar();carregarAcessos();
+    }).catch(function(er){if(er.message==='sessao'){sessaoCaiu()}else{tela('telaLogin');$('erroLogin').textContent=er.message==='sem_servidor'?'Painel ainda não configurado.':msg(er.message)}})
   }
-  function carregarAcessos(){chamar({acao:'acessos',token:TK}).then(function(j){$('acessos').innerHTML=j.acessos.length?j.acessos.map(function(a){return '<div class="acesso"><span>'+esc(a.quando)+' · '+(a.quem==='suporte'?'Suporte':'Loja')+'</span><span>'+esc(a.o)+'</span></div>'}).join(''):'<p style="color:var(--ink2);font-size:.9rem">Nenhum acesso ainda.</p>'}).catch(function(){})}
+  function carregarAcessos(){chamar({acao:'acessos',token:TK}).then(function(j){$('acessos').innerHTML=j.acessos.length?j.acessos.map(function(a){return '<div class="acesso"><span>'+esc(a.quando)+' · '+'Acesso'+'</span><span>'+esc(a.o)+'</span></div>'}).join(''):'<p style="color:var(--ink2);font-size:.9rem">Nenhum acesso ainda.</p>'}).catch(function(){})}
 
   /* salvar sozinho (um instante depois da última mudança) */
   function estado(t,c){var e=$('estado');e.textContent=t;e.className=c||''}
   function salvar(){estado('Salvando…','');clearTimeout(tempo);tempo=setTimeout(function(){
     var c=JSON.parse(JSON.stringify(D));delete c.api;
-    chamar({acao:'salvar',token:TK,catalogo:c}).then(function(){estado('Salvo ✓ no site','ok')}).catch(function(er){if(er.message==='sessao'||er.message==='suporte_desligado'){sessaoCaiu()}else{estado('Erro ao salvar','err');aviso(msg(er.message))}})},500)}
+    chamar({acao:'salvar',token:TK,catalogo:c}).then(function(){estado('Salvo ✓ no site','ok')}).catch(function(er){if(er.message==='sessao'){sessaoCaiu()}else{estado('Erro ao salvar','err');aviso(msg(er.message))}})},500)}
 
   /* telas do painel */
   function desenhar(){
@@ -243,7 +234,6 @@ label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:upperca
     }).catch(function(er){if(er.message==='sessao'){sessaoCaiu()}else aviso(msg(er.message))}).then(function(){bt.disabled=false;bt.textContent='Salvar'})};
 
   /* conta */
-  $('swSuporte').onchange=function(){var lig=this.checked;chamar({acao:'suporte',token:TK,ativo:lig}).then(function(j){$('swTxt').textContent=j.suporteAtivo?'Ligado':'Desligado';aviso(j.suporteAtivo?'Suporte liberado':'Suporte bloqueado');carregarAcessos()}).catch(function(er){$('swSuporte').checked=!lig;aviso(msg(er.message))})};
   $('trocaSenha').onclick=function(){chamar({acao:'trocarSenha',token:TK,atual:$('sAtual').value,nova:$('sNova').value}).then(function(){$('sAtual').value='';$('sNova').value='';aviso('Senha trocada!')}).catch(function(er){aviso(msg(er.message))})};
   document.addEventListener('keydown',function(e){if(e.key==='Escape')$('fundo').classList.remove('on')});
 
