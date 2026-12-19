@@ -3,7 +3,7 @@
    O admin (admin.html) gera uma versão nova deste arquivo no botão "Publicar mudanças". */
 window.CATALOGO = {
   /* endereço do servidor da loja (Apps Script). Vazio = usa só os dados abaixo. */
-  api: "",
+  api: "https://script.google.com/macros/s/AKfycbwTLsIhoiE4CoNusGD0U1qP1BP1lmjVoLnrXgyhTR9FN50zLyuFUWTvv4s1smxSz2EtEA/exec",
   loja: {
     nome: "Tuane",
     slogan: "Sofisticação moderna",
