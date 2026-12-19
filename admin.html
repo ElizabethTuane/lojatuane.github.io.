@@ -238,6 +238,8 @@ label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:upperca
   document.addEventListener('keydown',function(e){if(e.key==='Escape')$('fundo').classList.remove('on')});
 
   if(TK)abrir();else tela('telaLogin');
+  /* o link muda conforme o estado: sem senha ainda = "Primeiro acesso"; com senha = só "Esqueci a senha" */
+  if(API&&!TK)fetch(API+'?acao=estado').then(function(r){return r.json()}).then(function(j){if(j&&j.ok){$('irPrimeiro').textContent=j.configurado?'Esqueci a senha':'Primeiro acesso';$('mandarCodigo').style.display=j.configurado?'':'none'}}).catch(function(){});
 })();
 </script>
 </body>
